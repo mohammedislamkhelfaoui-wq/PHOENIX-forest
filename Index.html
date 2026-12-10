@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHOENIX - Forest Fire Early Warning System</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f8f5;
+  color: #26352d;
+  line-height: 1.7;
+}
+
+header {
+  background: #123d2b;
+  color: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #a7e6b8;
+}
+
+.hero {
+  min-height: 480px;
+  padding: 110px 8%;
+  text-align: center;
+  color: white;
+  background: linear-gradient(120deg, #123d2b, #27734b);
+}
+
+.hero h1 {
+  font-size: 52px;
+  margin-bottom: 15px;
+}
+
+.hero h2 {
+  color: white;
+  font-size: 25px;
+}
+
+.hero p {
+  max-width: 750px;
+  margin: 20px auto;
+  font-size: 18px;
+}
+
+.btn {
+  display: inline-block;
+  background: #e5a83b;
+  color: #173c2a;
+  padding: 12px 25px;
+  margin-top: 20px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+section {
+  padding: 65px 8%;
+}
+
+h2 {
+  color: #17633e;
+  font-size: 30px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.section-intro {
+  max-width: 800px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  border-top: 4px solid #328454;
+}
+
+.card h3 {
+  color: #17633e;
+  margin-bottom: 12px;
+}
+
+.dark-section {
+  background: #e7f0e8;
+}
+
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.step {
+  background: white;
+  border: 2px solid #328454;
+  border-radius: 10px;
+  padding: 20px 10px;
+  text-align: center;
+}
+
+.step span {
+  font-size: 30px;
+  display: block;
+}
+
+.architecture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 30px auto;
+}
+
+.layer {
+  background: #1d6843;
+  color: white;
+  width: 90%;
+  max-width: 600px;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.arrow {
+  font-size: 25px;
+  color: #27734b;
+}
+
+.alert {
+  background: white;
+  padding: 16px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border-left: 6px solid #328454;
+}
+
+.warning { border-color: #e5a83b; }
+.danger { border-color: #c84c3b; }
+.critical { border-color: #8c2525; }
+
+ul {
+  margin-left: 25px;
+}
+
+.contact-container {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.contact-container label {
+  display: block;
+  margin: 18px 0 7px;
+  font-weight: bold;
+}
+
+.contact-container input,
+.contact-container select,
+.contact-container textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+}
+
+.contact-container textarea {
+  resize: vertical;
+}
+
+.contact-container button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  background: #176b45;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.contact-container button:hover {
+  background: #105236;
+}
+
+.donate-box {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 35px;
+  text-align: center;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.donate-box button {
+  background: #e5a83b;
+  color: #173c2a;
+  border: none;
+  padding: 14px 30px;
+  margin-top: 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#donateMessage {
+  margin-top: 15px;
+  color: #176b45;
+  font-weight: bold;
+}
+
+footer {
+  background: #123d2b;
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+footer p {
+  margin: 5px;
+}
+
+@media(max-width: 650px) {
+  header {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  section {
+    padding: 45px 6%;
+  }
+
+  .contact-container,
+  .donate-box {
+    padding: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">PHOENIX</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#challenge">Challenge</a>
+    <a href="#system">System</a>
+    <a href="#technology">Technology</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#contact">Contact</a>
+    <a href="#donate">Donate</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<div class="hero" id="home">
+  <h1>PHOENIX</h1>
+  <h2>Forest Fire Early Warning System</h2>
+  <p>
+    An intelligent system designed to detect, monitor,
+    and predict forest fires at an early stage using
+    sensors, communication technologies, GIS and
+    fire-spread simulation.
+  </p>
+  <a href="#system" class="btn">Discover Our Project</a>
+</div>
+
+<!-- CHALLENGE -->
+<section id="challenge">
+  <h2>The Challenge</h2>
+  <p class="section-intro">
+    Forest fires threaten forests, wildlife, human communities
+    and economic resources. Early detection is essential
+    to reduce their impact.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Environmental Impact</h3>
+      <p>Destruction of forests, loss of biodiversity and air pollution.</p>
+    </div>
+    <div class="card">
+      <h3>Social Impact</h3>
+      <p>Threats to human safety, nearby villages and infrastructure.</p>
+    </div>
+    <div class="card">
+      <h3>Economic Impact</h3>
+      <p>Financial losses, agricultural damage and firefighting costs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="dark-section" id="system">
+  <h2>How PHOENIX Works</h2>
+  <p class="section-intro">
+    PHOENIX follows four main steps to support early forest fire detection.
+  </p>
+
+  <div class="workflow">
+    <div class="step">
+      <span>🌡️</span>
+      <h3>1. Detection</h3>
+      <p>Sensors monitor temperature, humidity and smoke.</p>
+    </div>
+    <div class="step">
+      <span>📡</span>
+      <h3>2. Verification</h3>
+      <p>Collected information is transmitted and analyzed.</p>
+    </div>
+    <div class="step">
+      <span>📍</span>
+      <h3>3. Localization</h3>
+      <p>The system identifies the approximate event location.</p>
+    </div>
+    <div class="step">
+      <span>🔥</span>
+      <h3>4. Prediction</h3>
+      <p>Fire simulation helps estimate possible fire development.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="technology">
+  <h2>System Architecture</h2>
+  <p class="section-intro">
+    The proposed PHOENIX architecture is organized into six layers.
+  </p>
+
+  <div class="architecture">
+    <div class="layer">
+      <strong>Layer 1: Environmental Sensors</strong>
+      <br>Temperature, humidity and smoke
+    </div>
+    <div class="arrow">↓</div>
+    <div class="layer">
+      <strong>Layer 2: Ground Nodes</strong>
+      <br>Collect environmental measurements
+    </div>
+    <div class="arrow">↓</div>
+    <div class="layer">
+      <strong>Layer 3: Communication Network</strong>
+      <br>Transmit information
+    </div>
+    <div class="arrow">↓</div>
+    <div class="layer">
+      <strong>Layer 4: Gateway and Processing</strong>
+      <br>Receive and organize information
+    </div>
+    <div class="arrow">↓</div>
+    <div class="layer">
+      <strong>Layer 5: GIS and Fire Simulation</strong>
+      <br>Mapping and fire-spread prediction
+    </div>
+    <div class="arrow">↓</div>
+    <div class="layer">
+      <strong>Layer 6: User Interface and Alerts</strong>
+      <br>Display information and support decisions
+    </div>
+  </div>
+</section>
+
+<!-- PREDICTION -->
+<section class="dark-section">
+  <h2>Fire Spread Prediction</h2>
+  <p class="section-intro">
+    PHOENIX proposes the use of Geographic Information Systems
+    (GIS) and Cell2Fire simulation to study possible fire propagation.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>GIS Mapping</h3>
+      <p>Geographic information helps identify forest areas.</p>
+    </div>
+    <div class="card">
+      <h3>Weather Information</h3>
+      <p>Wind, temperature and humidity influence fire development.</p>
+    </div>
+    <div class="card">
+      <h3>Cell2Fire</h3>
+      <p>A simulation tool for studying possible fire propagation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ALERTS -->
+<section>
+  <h2>Alert Levels</h2>
+  <p class="section-intro">
+    Proposed alert levels help communicate the seriousness
+    of a detected situation.
+  </p>
+
+  <div class="alert">
+    <strong>GREEN – Normal</strong>
+    <p>No significant fire indicators detected.</p>
+  </div>
+  <div class="alert warning">
+    <strong>YELLOW – Warning</strong>
+    <p>Unusual environmental conditions require attention.</p>
+  </div>
+  <div class="alert danger">
+    <strong>ORANGE – High Risk</strong>
+    <p>Possible fire indicators require verification.</p>
+  </div>
+  <div class="alert critical">
+    <strong>RED – Critical</strong>
+    <p>Confirmed or serious fire event requiring urgent response.</p>
+  </div>
+
+  <p>Final alerts and emergency actions should be reviewed by responsible human operators.</p>
+</section>
+
+<!-- BENEFITS -->
+<section class="dark-section" id="benefits">
+  <h2>Expected Benefits</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Early Detection</h3>
+      <p>Support faster identification of possible forest fires.</p>
+    </div>
+    <div class="card">
+      <h3>Better Monitoring</h3>
+      <p>Provide environmental information from different monitoring points.</p>
+    </div>
+    <div class="card">
+      <h3>Decision Support</h3>
+      <p>Help teams understand fire risks and possible developments.</p>
+    </div>
+    <div class="card">
+      <h3>Forest Protection</h3>
+      <p>Contribute to protecting natural resources and communities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section>
+  <h2>Future Development</h2>
+  <ul>
+    <li>Integration of satellite information.</li>
+    <li>Use of UAVs for aerial monitoring.</li>
+    <li>Improvement of artificial intelligence analysis.</li>
+    <li>More detailed forest fuel mapping.</li>
+    <li>Development of evacuation route support.</li>
+    <li>Expansion into a wider forest monitoring network.</li>
+  </ul>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section dark-section" id="contact">
+  <h2>Contact & Request Help</h2>
+  <p class="section-intro">
+    Have a question, suggestion or request?
+    Fill in the form below.
+  </p>
+
+  <div class="contact-container">
+    <form action="https://formsubmit.co/ouassim.houari@g.enp.edu.dz"
+          method="POST">
+
+      <input type="hidden" name="_subject"
+             value="New PHOENIX Project Request">
+
+      <input type="hidden" name="_captcha" value="false">
+
+      <input type="hidden" name="_template" value="table">
+
+      <label for="name">Full Name</label>
+      <input id="name" type="text" name="name"
+             placeholder="Enter your full name" required>
+
+      <label for="email">Email Address</label>
+      <input id="email" type="email" name="email"
+             placeholder="example@email.com" required>
+
+      <label for="subject">Subject</label>
+      <select id="subject" name="subject" required>
+        <option value="">Choose your request</option>
+        <option>Project Information</option>
+        <option>Technical Support</option>
+        <option>Partnership</option>
+        <option>Suggestion</option>
+        <option>Other</option>
+      </select>
+
+      <label for="message">What do you need?</label>
+      <textarea id="message" name="message" rows="6"
+        placeholder="Write your request here..." required></textarea>
+
+      <button type="submit">Send Request</button>
+    </form>
+  </div>
+</section>
+
+<!-- DEMO DONATIONS -->
+<section id="donate">
+  <h2>Support PHOENIX</h2>
+  <p class="section-intro">
+    Support innovation, environmental awareness and forest protection.
+  </p>
+
+  <div class="donate-box">
+    <h3 style="color:#176b45;">Help Protect Our Forests</h3>
+    <p>
+      Your support can help promote the development of
+      intelligent forest fire monitoring solutions.
+    </p>
+
+    <h2 style="color:#e5a83b; margin-top:20px;">Donate</h2>
+
+    <button type="button" onclick="showDonationMessage()">
+      Donate Now
+    </button>
+
+    <p id="donateMessage"></p>
+
+    <p style="margin-top:15px; color:#777; font-size:13px;">
+      DEMONSTRATION ONLY — No real money is collected.
+      No payment information is requested.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h3>PHOENIX Project</h3>
+  <p>Intelligent Forest Fire Early Warning System</p>
+  <p>Protecting forests through technology and innovation.</p>
+  <p>Contact: ouassim.houari@g.enp.edu.dz</p>
+  <p style="margin-top:15px;">
+    © 2026 PHOENIX Project. All rights reserved.
+  </p>
+</footer>
+
+<script>
+function showDonationMessage() {
+  document.getElementById("donateMessage").textContent =
+    "Thank you for supporting PHOENIX! This is a demonstration. No payment has been made.";
+}
+</script>
+
+</body>
+</html>
+infex
